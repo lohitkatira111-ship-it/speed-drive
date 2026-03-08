@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOUNTAIN DRIVE — AURORA EDITION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="cur"></div>
+  <div id="cur-ring"></div>
+  <canvas id="bgCanvas"></canvas>
+  <div class="grain"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <!-- TOPBAR -->
+  <nav class="topbar">
+    <div class="logo">DRIVE<em>X</em>&nbsp;// AURORA</div>
+    <div class="nav">
+      <div class="nav-dot"></div>
+      <a href="#">Routes</a>
+      <a href="#">Gallery</a>
+      <a href="#">Journal</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <!-- TELEMETRY (top right) -->
+  <div id="telem">
+    <div class="telem-row"><span class="telem-key">Elevation</span><span class="telem-val" id="t-elev">0m</span></div>
+    <div class="telem-row"><span class="telem-key">Heading</span><span class="telem-val" id="t-head">NNW</span></div>
+    <div class="telem-row"><span class="telem-key">Temp</span><span class="telem-val" id="t-temp">--°C</span></div>
+    <div class="telem-row"><span class="telem-key">Signal</span><span class="telem-val" id="t-sig">●●●○</span></div>
+  </div>
+
+  <!-- MAIN HERO -->
+  <div class="scene">
+    <div class="card" id="mainCard">
+      <div class="eyebrow">
+        <div class="ey-line"></div>
+        <div class="ey-text">Alpine Experience · Aurora Edition</div>
+        <div class="ey-dot"></div>
+      </div>
+
+      <div class="title-wrap">
+        <span class="title-line t1">MOUNTAIN</span>
+        <span class="title-line t2">DRIVE</span>
+        <span class="title-line t3">ULTRA</span>
+      </div>
+
+      <p class="tagline">Where neon auroras kiss frozen peaks,<br>and every hairpin writes a legend in light.</p>
+
+      <div class="divider"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num"><span id="s-elev">0</span><span class="stat-unit">m</span></div>
+          <div class="stat-lbl">Elevation</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span id="s-dist">0</span><span class="stat-unit">km</span></div>
+          <div class="stat-lbl">Route</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span id="s-turns">0</span></div>
+          <div class="stat-lbl">Hairpins</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span id="s-time">0</span><span class="stat-unit">h</span></div>
+          <div class="stat-lbl">Drive Time</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-main">BEGIN JOURNEY</button>
+        <button class="btn-sec">
+          <div class="play-ring">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+              <path d="M1 1L9 6L1 11V1Z" fill="rgba(0,255,231,.8)" stroke="rgba(0,255,231,.8)"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          Watch Film
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEEDOMETER -->
+  <div id="speedo-wrap">
+    <svg id="speedo-svg" viewBox="0 0 140 140">
+      <defs>
+        <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#b429f9" />
+          <stop offset="50%" stop-color="#ff2d78" />
+          <stop offset="100%" stop-color="#00ffe7" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <circle cx="70" cy="70" r="62" fill="rgba(3,5,15,0.8)" stroke="rgba(0,255,231,.08)" stroke-width="1" />
+      <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(0,255,231,.05)" stroke-width="1" />
+      <g id="sp-ticks"></g>
+      <!-- Arc track -->
+      <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="5"
+        stroke-dasharray="240 366" stroke-dashoffset="90" transform="rotate(-210 70 70)" />
+      <!-- Arc fill -->
+      <circle id="sp-arc" cx="70" cy="70" r="58" fill="none" stroke="url(#arcGrad)" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="0 366" stroke-dashoffset="90" transform="rotate(-210 70 70)"
+        style="transition:stroke-dasharray .5s ease" filter="url(#glow)" />
+      <!-- Needle -->
+      <line id="sp-needle" x1="70" y1="70" x2="70" y2="20" stroke="var(--c2)" stroke-width="2.5" stroke-linecap="round"
+        transform="rotate(-210 70 70)"
+        style="transform-origin:70px 70px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)" />
+      <circle cx="70" cy="70" r="6" fill="var(--c4)" filter="url(#glow)" />
+      <circle cx="70" cy="70" r="3" fill="#fff" />
+      <text x="70" y="94" text-anchor="middle" font-family="Orbitron" font-size="22" fill="#fff" filter="url(#glow)"
+        id="sp-val">0</text>
+      <text x="70" y="105" text-anchor="middle" font-family="Rajdhani" font-size="8" fill="rgba(0,255,231,.4)"
+        letter-spacing="3">KM / H</text>
+    </svg>
+  </div>
+
+  <!-- ROUTE MINI MAP -->
+  <div id="route-wrap">
+    <canvas id="route-canvas" width="72" height="160"></canvas>
+    <div class="route-label">Route Map</div>
+  </div>
+
+  <!-- COORD -->
+  <div class="coord-badge">
+    <strong>46°22'N</strong> &nbsp;11°49'E<br>
+    <span id="live-time"></span><br>
+    ALT <span id="live-alt">3842</span>m
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-fill"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
